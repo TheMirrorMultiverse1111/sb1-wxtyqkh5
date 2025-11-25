@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="student_management.css">
+</head>
+<body>
+    <h1>Student Management System</h1>
+
+    <div id="lead-capture">
+        <h2>Lead Capture</h2>
+        <form id="lead-form">
+            <input type="text" id="first_name" placeholder="First Name" required><br>
+            <input type="text" id="last_name" placeholder="Last Name" required><br>
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="tel" id="phone" placeholder="Phone"><br>
+            <select id="goal" required>
+                <option value="">Select a goal...</option>
+                <option value="Improve English">Improve English</option>
+                <option value="University Transfer">University Transfer</option>
+                <option value="Associate Degree">Associate Degree</option>
+                <option value="Not Sure">Not Sure</option>
+            </select><br>
+            <input type="text" id="interest" placeholder="Interest (e.g., Computer Science, Business)"><br>
+            <button type="submit">Create Lead</button>
+        </form>
+        <div id="suggestion-card" style="display: none;" data-lead-id="">
+            <h3>Suggested Program Type</h3>
+            <p id="suggestion-text"></p>
+            <button id="create-student-btn">Create Student + Send to AdvisorFlow</button>
+        </div>
+        <div id="new-request-form-container" style="display: none;">
+            <h3>New Support Request</h3>
+            <form id="new-request-form">
+                <select id="student-select" required>
+                    <option value="">Select a student...</option>
+                </select><br>
+                <select id="request-type" required>
+                    <option value="">Select a request type...</option>
+                    <option value="Academic Advising">Academic Advising</option>
+                    <option value="Health & Wellness">Health & Wellness</option>
+                    <option value="Accessibility">Accessibility</option>
+                    <option value="Financial">Financial</option>
+                    <option value="Other">Other</option>
+                </select><br>
+                <textarea id="description" placeholder="Description / Details" required></textarea><br>
+                <select id="contact-method" required>
+                    <option value="">Select a preferred contact method...</option>
+                    <option value="Email">Email</option>
+                    <option value="Phone">Phone</option>
+                    <option value="In-Person">In-Person</option>
+                    <option value="Zoom">Zoom</option>
+                </select><br>
+                <select id="assign-advisor">
+                    <option value="">Assign an advisor...</option>
+                </select><br>
+                <button type="submit">Create Request</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="advisorflow">
+        <h2>ADVISORFLOW™</h2>
+        <div id="support-requests">
+            <h3>Support Requests</h3>
+            <div class="filters">
+                <select id="status-filter">
+                    <option value="">Filter by status...</option>
+                    <option value="New">New</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+                <select id="request-type-filter">
+                    <option value="">Filter by request type...</option>
+                    <option value="Academic Advising">Academic Advising</option>
+                    <option value="Health & Wellness">Health & Wellness</option>
+                    <option value="Accessibility">Accessibility</option>
+                    <option value="Financial">Financial</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select id="advisor-filter">
+                    <option value="">Filter by advisor...</option>
+                </select>
+            </div>
+            <table id="requests-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Request Type</th>
+                        <th>Status</th>
+                        <th>Assigned Advisor</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Mock data will be inserted here -->
+                </tbody>
+            </table>
+            <button id="new-request-btn">Create New Support Request</button>
+        </div>
+        <div id="advisor-caseload">
+            <h3>Advisor Caseload</h3>
+            <ul id="caseload-list">
+                <!-- Mock data will be inserted here -->
+            </ul>
+        </div>
+    </div>
+
+    <div id="journeylens">
+        <h2>JOURNEYLENS™</h2>
+        <div id="student-search">
+            <input type="text" id="student-search-bar" placeholder="Search for a student by name or email...">
+        </div>
+        <div id="journey-overview">
+            <h3>Journey Overview</h3>
+            <p><strong>Current Stage:</strong> <span id="current-stage"></span></p>
+            <p><strong>Intake Term:</strong> <span id="intake-term"></span></p>
+            <p><strong>Campus Preference:</strong> <span id="campus-preference"></span></p>
+            <p><strong>Risk Flag:</strong> <span id="risk-flag"></span></p>
+        </div>
+        <div id="journey-timeline">
+            <h3>Journey Timeline</h3>
+            <ul id="timeline-list">
+                <!-- Mock data will be inserted here -->
+            </ul>
+            <button id="add-stage-btn">Add Journey Stage</button>
+        </div>
+        <div id="open-tasks">
+            <h3>Open Tasks</h3>
+            <ul id="task-list">
+                <!-- Mock data will be inserted here -->
+            </ul>
+            <button id="add-task-btn">Add Task</button>
+        </div>
+    </div>
+
+    <script src="student_management.js"></script>
+</body>
+</html>
