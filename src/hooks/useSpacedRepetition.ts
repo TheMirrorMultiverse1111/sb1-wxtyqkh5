@@ -77,7 +77,7 @@ export function useSpacedRepetition(userId: string | undefined) {
 
   const reviewItem = async (
     progressId: string,
-    vocabularyId: string,
+    _vocabularyId: string,
     quality: 0 | 1 | 2 | 3 | 4 | 5,
     currentProgress: UserVocabProgress
   ) => {
